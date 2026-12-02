@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lancer GT | Beyond the Ordinary</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Cpath d='M9 6v17h14v3H6V6z' fill='%23d3122a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#0a0a0b;--ink:#f2f2f0;--mute:#9a9a9f;--red:#d3122a;--line:#2a2a2e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;touch-action:pan-y;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(0,0,0,.65) 100%)}
+main,nav,.ctl{position:relative;z-index:2}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 4vw 18px;z-index:5;background:linear-gradient(rgba(10,10,11,.85),transparent)}
+nav b{font:800 22px 'Barlow Condensed',sans-serif;letter-spacing:.12em}
+nav b i{color:var(--red);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;transition:opacity .25s}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--red)}
+.btn{display:inline-block;padding:16px 34px;background:var(--red);color:#fff;text-decoration:none;border:1px solid var(--red);font:600 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-radius:2px;transition:background .25s,color .25s,transform .25s;cursor:pointer}
+.btn:hover{background:transparent;transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+section{position:relative;padding:0 4vw}
+.hero{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:13vh;padding-bottom:7vh;pointer-events:none}
+.hero h1{font-size:clamp(70px,16vw,260px);text-align:center;letter-spacing:.02em}
+.hero h1 span{color:transparent;-webkit-text-stroke:1px rgba(242,242,240,.55)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end}
+.sub{font:600 clamp(14px,1.6vw,20px) Inter,sans-serif;letter-spacing:.4em}
+.scroll{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.25em;color:var(--mute)}
+.scroll i{display:block;width:1px;height:44px;background:linear-gradient(var(--red),transparent);animation:sl 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes sl{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.tag{font-size:11px;letter-spacing:.3em;color:var(--red);text-transform:uppercase;display:block;margin-bottom:14px}
+.screen{min-height:100vh;display:flex;align-items:center}
+.step{min-height:90vh;display:flex;align-items:flex-end;padding-bottom:9vh}
+.step.r,.screen.r{justify-content:flex-end}
+.cap{max-width:360px;padding:20px 24px;background:rgba(10,10,11,.6);border-left:2px solid var(--red);backdrop-filter:blur(6px)}
+.cap h3{font-size:34px;margin-bottom:8px}
+.cap p{color:var(--mute);font-size:14px}
+h2{font-size:clamp(44px,8vw,128px)}
+.sec-head{padding-top:20vh}
+.presence{min-height:150vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+.final{min-height:110vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:10vh;gap:28px}
+footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding:22px 4vw;border-top:1px solid var(--line);background:rgba(10,10,11,.9);position:relative;z-index:2;font-size:12px;color:var(--mute)}
+footer button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;text-decoration:underline;margin-right:16px}
+footer button:hover{color:var(--ink)}
+.ctl{position:fixed;right:4vw;bottom:5vh;display:flex;gap:8px;z-index:4}
+.ctl button{width:44px;height:44px;border-radius:2px;background:rgba(10,10,11,.7);color:var(--ink);border:1px solid var(--line);font:500 20px Inter;cursor:pointer;transition:border-color .25s}
+.ctl button:hover{border-color:var(--red)}
+dialog{background:#111113;color:var(--ink);border:1px solid var(--line);padding:32px;max-width:520px;width:90vw;border-radius:2px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{font-size:30px;margin-bottom:12px}
+dialog p{color:var(--mute);font-size:14px;margin-bottom:20px}
+@media(max-width:800px){nav ul{display:none}.step,.screen{justify-content:flex-start!important}.step.r{justify-content:flex-start}.cap{max-width:100%}.hero .row{flex-direction:column;align-items:flex-start;gap:18px}.ctl{bottom:auto;top:14vh}}
+@media(prefers-reduced-motion:reduce){.scroll i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Modelo 3D do Mitsubishi Lancer GT"></canvas>
+<div class="vig"></div>
+<nav>
+<b>LANCER <i>GT</i></b>
+<ul><li><a href="#machine">The Machine</a></li><li><a href="#exterior">Exterior</a></li><li><a href="#details">Details</a></li><li><a href="#presence">Presence</a></li><li><a href="#contact">Contato</a></li></ul>
+</nav>
+<div class="ctl"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">&minus;</button></div>
+
+<main>
+<section class="hero" data-k="0">
+<h1>Lancer <span>GT</span></h1>
+<div class="row"><div class="sub">BEYOND THE ORDINARY</div><div class="scroll"><i></i>ROLE PARA EXPLORAR</div></div>
+</section>
+
+<section class="screen" id="machine" data-k="1">
+<div class="rv"><span class="tag">01 The Machine</span><h2>Not just a car.<br>A statement.</h2></div>
+</section>
+
+<div id="exterior">
+<section class="sec-head"><div class="rv"><span class="tag">02 Exterior Design</span><h2 style="font-size:clamp(36px,6vw,90px)">Exterior design</h2></div></section>
+<section class="step" data-k="2"><div class="cap rv"><h3>Frente agressiva</h3><p>Dianteira baixa e larga, com a face do veículo em destaque.</p></div></section>
+<section class="step r" data-k="3"><div class="cap rv"><h3>Body kit</h3><p>Lip frontal, entradas de ar e linhas que ampliam a presença visual.</p></div></section>
+<section class="step" data-k="4"><div class="cap rv"><h3>Rodas</h3><p>Rodas esportivas que reforçam a postura do conjunto.</p></div></section>
+<section class="step r" data-k="5"><div class="cap rv"><h3>Perfil lateral</h3><p>Silhueta de sedã esportivo, com saias laterais contínuas.</p></div></section>
+<section class="step" data-k="6"><div class="cap rv"><h3>Aerofólio</h3><p>Spoiler traseiro que fecha o desenho da traseira.</p></div></section>
+<section class="step r" data-k="7"><div class="cap rv"><h3>Traseira esportiva</h3><p>Difusor e lanternas integrados ao conjunto do body kit.</p></div></section>
+</div>
+
+<div id="details">
+<section class="screen" data-k="8"><div class="cap rv"><span class="tag">03 Details Matter</span><h3>Faróis</h3><p>Assinatura de luz horizontal, vista de perto.</p></div></section>
+<section class="screen r" data-k="9"><div class="cap rv"><h3>Saias laterais</h3><p>Acabamento escuro com friso vermelho ao longo da base.</p></div></section>
+</div>
+
+<section class="presence" id="presence" data-k="10"><div class="rv"><span class="tag">04 The Presence</span><h2>Luz baixa.<br>Reflexo controlado.</h2></div></section>
+
+<section class="final" id="contact" data-k="11">
+<div class="rv"><span class="tag">05 Final Impact</span><h2>Built to<br>stand out.</h2></div>
+<div class="rv"><a class="btn" id="contactBtn" href="#">Falar sobre o veículo</a></div>
+</section>
+</main>
+
+<footer>
+<span>Lancer GT</span>
+<span><button data-d="priv">Política de privacidade</button><button data-d="terms">Termos e condições</button><button id="glbBtn">Carregar modelo GLB</button></span>
+<input type="file" id="glbIn" accept=".glb,.gltf" hidden>
+</footer>
+
+<dialog id="priv"><h3>Política de privacidade</h3><p>Este site não coleta dados pessoais e não usa cookies de rastreamento. Ao entrar em contato por e-mail ou WhatsApp, as informações que você enviar são usadas somente para responder ao seu interesse no veículo.</p><button class="btn ghost" onclick="this.closest('dialog').close()">Fechar</button></dialog>
+<dialog id="terms"><h3>Termos e condições</h3><p>O conteúdo deste site é informativo e não constitui oferta formal de venda. As imagens 3D são ilustrativas. Valores, condições e disponibilidade são tratados diretamente com o anunciante.</p><button class="btn ghost" onclick="this.closest('dialog').close()">Fechar</button></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// CONFIGURACAO: numero com DDI (ex: 5531999999999) e caminho opcional de um GLB hospedado
+const WHATSAPP="", MODEL_URL="";
+const $=s=>document.querySelector(s), mobile=matchMedia('(max-width:800px)').matches||/Mobi/i.test(navigator.userAgent);
+$('#contactBtn').href=WHATSAPP?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, tenho interesse no Lancer GT.')}`:'mailto:?subject='+encodeURIComponent('Interesse no Lancer GT');
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.d).showModal());
+
+const R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:!mobile,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0a0b);scene.fog=new THREE.Fog(0x0a0a0b,14,32);
+const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+
+// ambiente de estudio (softboxes) para reflexos na pintura
+const envS=new THREE.Scene();envS.background=new THREE.Color(0x030304);
+[[14,.2,5,0,8,0,0xffffff],[.2,4,14,-8,3,0,0xcfd8ff],[.2,4,14,8,3,0,0xffffff],[10,3,.2,0,3,-8,0xbb1428],[10,2,.2,0,2,8,0x777777]].forEach(([w,h,d,x,y,z,c])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);envS.add(m)});
+scene.environment=new THREE.PMREMGenerator(R).fromScene(envS,.02).texture;
+const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(5,8,4);scene.add(key);
+const rim=new THREE.PointLight(0xd3122a,1.4,16);rim.position.set(-5,2,-4);scene.add(rim);
+
+// piso e sombra de contato
+function radial(a,b){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(128,128,0,128,128,128);r.addColorStop(0,a);r.addColorStop(1,b);g.fillStyle=r;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+const floor=new THREE.Mesh(new THREE.CircleGeometry(14,48),new THREE.MeshBasicMaterial({map:radial('#26262a','#0a0a0b'),transparent:true,opacity:.9}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(7,3.6),new THREE.MeshBasicMaterial({map:radial('rgba(0,0,0,.95)','rgba(0,0,0,0)'),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.005;scene.add(sh);
+
+// carro procedural (referencia). Frente = +X
+const car=new THREE.Group();scene.add(car);
+const M=(o)=>new THREE.MeshPhysicalMaterial(o);
+const paint=M({color:0x17181c,metalness:.85,roughness:.28,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.3});
+const carbon=M({color:0x070708,metalness:.4,roughness:.45});
+const glass=M({color:0x050608,metalness:.9,roughness:.04,envMapIntensity:1.5});
+const redM=new THREE.MeshStandardMaterial({color:0xd3122a,roughness:.4,emissive:0x400008});
+const rimM=M({color:0xb9bcc2,metalness:1,roughness:.22});
+const tireM=M({color:0x0b0b0c,roughness:.9});
+const lampM=new THREE.MeshBasicMaterial({color:0xeaf2ff}), tailM=new THREE.MeshBasicMaterial({color:0xff1f3a});
+function ext(shape,depth,mat){const g=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3,curveSegments:24});g.translate(0,0,-depth/2);return new THREE.Mesh(g,mat)}
+const s=new THREE.Shape();s.moveTo(2.2,.22);s.lineTo(1.82,.22);s.lineTo(1.82,.33);s.absarc(1.4,.33,.42,0,Math.PI,false);s.lineTo(.98,.22);s.lineTo(-.98,.22);s.lineTo(-.98,.33);s.absarc(-1.4,.33,.42,0,Math.PI,false);s.lineTo(-1.82,.22);s.lineTo(-2.2,.22);s.lineTo(-2.3,.5);s.lineTo(-2.28,.9);s.lineTo(-1.9,.98);s.lineTo(.9,.98);s.lineTo(1.75,.86);s.lineTo(2.2,.7);s.lineTo(2.3,.45);s.closePath();
+car.add(ext(s,1.6,paint));
+const c=new THREE.Shape();c.moveTo(-1.05,.95);c.lineTo(-.62,1.4);c.lineTo(.45,1.4);c.lineTo(1.0,.95);c.closePath();
+car.add(ext(c,1.44,glass));
+const add=(g,m,x,y,z,ry)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(ry)o.rotation.y=ry;car.add(o);return o};
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+add(B(1.05,.05,1.5),paint,-.08,1.41,0);
+add(B(.35,.03,1.8),carbon,2.28,.2,0);add(B(.03,.035,1.8),redM,2.45,.2,0);           // splitter + lip
+add(B(.05,.15,.85),carbon,2.33,.45,0);add(B(.05,.07,.4),carbon,2.3,.27,.65);add(B(.05,.07,.4),carbon,2.3,.27,-.65); // intakes
+[-1,1].forEach(k=>{
+ add(B(1.55,.09,.07),carbon,0,.24,k*.9);add(B(1.55,.015,.075),redM,0,.2,k*.9);       // saias
+ add(B(.14,.09,.42),lampM,2.2,.72,k*.6);add(B(.04,.1,.44),tailM,-2.3,.8,k*.6);       // farois + lanternas
+ add(B(.14,.09,.2),paint,.55,1.0,k*.95);                                              // retrovisores
+ add(B(.05,.22,.05),carbon,-2.05,1.08,k*.5);add(B(.5,.2,.025),redM,-2.1,1.22,k*.76); // suportes + placas
+});
+add(B(.42,.035,1.5),carbon,-2.1,1.2,0);add(B(.3,.1,1.2),carbon,-2.3,.25,0);          // aerofolio + difusor
+function wheel(x,z){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(.33,.33,.24,32),tireM),new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.22,32),carbon));
+ for(let i=0;i<5;i++){const a=i/5*Math.PI*2,sp=new THREE.Mesh(B(.05,.25,.2),rimM);sp.position.set(Math.cos(a)*.12,0,Math.sin(a)*.12);sp.rotation.y=Math.PI/2-a;g.add(sp)}
+ g.add(new THREE.Mesh(new THREE.TorusGeometry(.23,.02,8,32),rimM).rotateX(Math.PI/2));
+ g.rotation.x=Math.PI/2;g.position.set(x,.33,z);car.add(g)}
+[[1.4,.8],[1.4,-.8],[-1.4,.8],[-1.4,-.8]].forEach(p=>wheel(...p));
+
+// modelo GLB opcional: substitui o carro procedural
+const loader=new THREE.GLTFLoader();
+function useModel(root){const b=new THREE.Box3().setFromObject(root),sz=b.getSize(new THREE.Vector3()),ctr=b.getCenter(new THREE.Vector3()),k=4.6/Math.max(sz.x,sz.z);
+ root.scale.setScalar(k);root.position.set(-ctr.x*k,-b.min.y*k,-ctr.z*k);
+ while(car.children.length)car.remove(car.children[0]);const w=new THREE.Group();w.add(root);if(sz.z>sz.x)w.rotation.y=Math.PI/2;car.add(w)}
+if(MODEL_URL)loader.load(MODEL_URL,g=>useModel(g.scene));
+$('#glbBtn').onclick=()=>$('#glbIn').click();
+$('#glbIn').onchange=e=>{const f=e.target.files[0];if(!f)return;f.arrayBuffer().then(buf=>loader.parse(buf,'',g=>useModel(g.scene)))};
+
+// keyframes de camera: [azimute, elevacao, distancia, alvoX, alvoY, alvoZ]
+const T=Math.PI*2;
+const K=[[.62,.1,7.4,0,.55,0],[.25,.08,7,0,.6,0],[.12,.07,5,1.4,.5,0],[.5,.1,3.6,1.9,.35,.4],[1.35,.05,3.8,1.3,.4,.8],[1.57,.04,8.2,0,.6,0],[2.65,.22,4.2,-1.8,1,0],[3.14,.1,6.4,-1.2,.6,0],[.55+T,.1,3.6,1.9,.7,.5],[1.5+T,.08,3.8,0,.35,.9],[1.5+T*2,.12,7.6,0,.55,0],[.62+T*2,.1,6.2,0,.55,0]];
+const cur=[...K[0]];let idx=0,zoom=1,zT=1,userAz=0,drag=false,lastX=0,lastDrag=0;
+const sample=i=>{const n=K.length-1;i=Math.max(0,Math.min(n,i));const a=Math.floor(i),b=Math.min(n,a+1);let t=i-a;t=t*t*(3-2*t);return K[a].map((v,j)=>v+(K[b][j]-v)*t)};
+gsap.registerPlugin(ScrollTrigger);
+const anchors=[...document.querySelectorAll('[data-k]')];
+function update(){const mid=scrollY+innerHeight/2,ys=anchors.map(e=>{const r=e.getBoundingClientRect();return r.top+scrollY+r.height/2});
+ if(mid<=ys[0])return idx=0;for(let i=0;i<ys.length-1;i++)if(mid<ys[i+1]){return idx=i+(mid-ys[i])/(ys[i+1]-ys[i])}idx=ys.length-1}
+ScrollTrigger.create({start:0,end:'max',onUpdate:update});addEventListener('load',()=>{ScrollTrigger.refresh();update()});
+
+// interacao: arrastar para girar, botoes de zoom
+addEventListener('pointerdown',e=>{if(e.target.closest('button,a,dialog,input'))return;drag=true;lastX=e.clientX});
+addEventListener('pointermove',e=>{if(!drag)return;userAz-=(e.clientX-lastX)*.008;lastX=e.clientX;lastDrag=performance.now()});
+addEventListener('pointerup',()=>drag=false);addEventListener('pointercancel',()=>drag=false);
+$('#zin').onclick=()=>zT=Math.max(.55,zT-.15);$('#zout').onclick=()=>zT=Math.min(1.4,zT+.15);
+
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?44:32;cam.updateProjectionMatrix();
+ if(w<h)cam.setViewOffset(w,h,0,h*.1,w,h);else cam.clearViewOffset()}
+addEventListener('resize',size);size();
+
+let prev=performance.now();
+(function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-prev)/1000,.1);prev=now;
+ const tg=sample(idx),f=1-Math.pow(.02,dt);for(let j=0;j<6;j++)cur[j]+=(tg[j]-cur[j])*f;
+ zoom+=(zT-zoom)*f;if(!drag&&now-lastDrag>2000)userAz*=Math.pow(.2,dt);
+ const az=cur[0]+userAz,el=cur[1],d=cur[2]*zoom*(innerWidth<innerHeight?1.45:1);
+ cam.position.set(cur[3]+d*Math.cos(el)*Math.cos(az),cur[4]+d*Math.sin(el),cur[5]+d*Math.cos(el)*Math.sin(az));
+ cam.lookAt(cur[3],cur[4],cur[5]);R.render(scene,cam)})(prev);
+
+// entradas de texto discretas
+gsap.from('.hero h1',{y:30,opacity:0,duration:1.2,ease:'power2.out'});
+gsap.from('.hero .row',{opacity:0,duration:1.2,delay:.4});
+gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:24,opacity:0,duration:.9,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}}));
+</script>
+</body>
+</html>
